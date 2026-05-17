@@ -435,7 +435,7 @@
   <div class="top-bar-inner">
     <div class="top-bar-left">
       <span class="top-date" id="topDate"></span>
-      <span>Brasil · Mundo · Economia · Tecnologia</span>
+      <span>Brasil · Política · Economia · Tecnologia · Esportes</span>
     </div>
     <div class="top-bar-right">
       <span>🕐 <span id="liveTime"></span></span>
@@ -463,11 +463,11 @@
 <div class="cat-nav">
   <div class="cat-nav-inner">
     <button class="cat-btn active" onclick="filterCat('all',this)">Todas</button>
-    <button class="cat-btn" onclick="filterCat('politica',this)">Política</button>
-    <button class="cat-btn" onclick="filterCat('economia',this)">Economia</button>
-    <button class="cat-btn" onclick="filterCat('tecnologia',this)">Tecnologia</button>
-    <button class="cat-btn" onclick="filterCat('mundo',this)">Mundo</button>
-    <button class="cat-btn" onclick="filterCat('geral',this)">Geral</button>
+    <button class="cat-btn" onclick="filterCat('geral',this)">📰 Portais</button>
+    <button class="cat-btn" onclick="filterCat('politica',this)">🏛️ Política</button>
+    <button class="cat-btn" onclick="filterCat('economia',this)">💹 Economia</button>
+    <button class="cat-btn" onclick="filterCat('tecnologia',this)">💻 Tecnologia</button>
+    <button class="cat-btn" onclick="filterCat('esportes',this)">⚽ Esportes</button>
     <button class="cat-btn" style="margin-left:auto;color:#ef4444;border-bottom-color:transparent" onclick="manualRefresh()">↺ Atualizar</button>
   </div>
 </div>
@@ -491,11 +491,24 @@
     </div>
   </div>
 
+  <!-- ── GRANDES PORTAIS ── -->
+  <div class="section-full" id="sec-geral" data-cat="geral">
+    <div class="section-block-header" style="border-left:3px solid #4285f4">
+      <span class="s-icon">📰</span>
+      <span class="s-title" style="color:#a78bfa">Grandes Portais &amp; Notícias Gerais</span>
+      <span class="s-count" id="cnt-geral">–</span>
+    </div>
+    <div class="section-full-grid" id="items-geral">
+      <div class="section-loading" style="grid-column:1/-1"><div class="spin"></div>Buscando notícias…</div>
+    </div>
+  </div>
+
+  <!-- ── POLÍTICA & ECONOMIA ── -->
   <div class="sections-grid">
     <div class="section-block" id="sec-politica" data-cat="politica">
-      <div class="section-block-header" style="border-color:#1d4ed8;background:#eff6ff">
+      <div class="section-block-header" style="border-left:3px solid #3b82f6">
         <span class="s-icon">🏛️</span>
-        <span class="s-title" style="color:#1d4ed8">Política & Governo</span>
+        <span class="s-title" style="color:#60a5fa">Política</span>
         <span class="s-count" id="cnt-politica">–</span>
       </div>
       <div class="section-items" id="items-politica">
@@ -503,44 +516,37 @@
       </div>
     </div>
     <div class="section-block" id="sec-economia" data-cat="economia">
-      <div class="section-block-header" style="border-color:#059669;background:#ecfdf5">
+      <div class="section-block-header" style="border-left:3px solid #10b981">
         <span class="s-icon">💹</span>
-        <span class="s-title" style="color:#059669">Economia & Mercado</span>
+        <span class="s-title" style="color:#34d399">Economia &amp; Finanças</span>
         <span class="s-count" id="cnt-economia">–</span>
       </div>
       <div class="section-items" id="items-economia">
         <div class="section-loading"><div class="spin"></div>Buscando notícias…</div>
       </div>
     </div>
-    <div class="section-block" id="sec-tecnologia" data-cat="tecnologia">
-      <div class="section-block-header" style="border-color:#7c3aed;background:#f5f3ff">
-        <span class="s-icon">💻</span>
-        <span class="s-title" style="color:#7c3aed">Tecnologia & IA</span>
-        <span class="s-count" id="cnt-tecnologia">–</span>
-      </div>
-      <div class="section-items" id="items-tecnologia">
-        <div class="section-loading"><div class="spin"></div>Buscando notícias…</div>
-      </div>
+  </div>
+
+  <!-- ── TECNOLOGIA & IA ── -->
+  <div class="section-full" id="sec-tecnologia" data-cat="tecnologia">
+    <div class="section-block-header" style="border-left:3px solid #8b5cf6">
+      <span class="s-icon">💻</span>
+      <span class="s-title" style="color:#c4b5fd">Tecnologia &amp; Inteligência Artificial</span>
+      <span class="s-count" id="cnt-tecnologia">–</span>
     </div>
-    <div class="section-block" id="sec-mundo" data-cat="mundo">
-      <div class="section-block-header" style="border-color:#d97706;background:#fffbeb">
-        <span class="s-icon">🌍</span>
-        <span class="s-title" style="color:#d97706">Mundo</span>
-        <span class="s-count" id="cnt-mundo">–</span>
-      </div>
-      <div class="section-items" id="items-mundo">
-        <div class="section-loading"><div class="spin"></div>Buscando notícias…</div>
-      </div>
+    <div class="section-full-grid" id="items-tecnologia">
+      <div class="section-loading" style="grid-column:1/-1"><div class="spin"></div>Buscando notícias…</div>
     </div>
   </div>
 
-  <div class="section-full" id="sec-geral" data-cat="geral">
-    <div class="section-block-header">
-      <span class="s-icon">⭐</span>
-      <span class="s-title">Destaques do Dia</span>
-      <span class="s-count" id="cnt-geral" style="color:#9ca3af;background:#374151">–</span>
+  <!-- ── ESPORTES ── -->
+  <div class="section-full" id="sec-esportes" data-cat="esportes">
+    <div class="section-block-header" style="border-left:3px solid #22c55e">
+      <span class="s-icon">⚽</span>
+      <span class="s-title" style="color:#4ade80">Esportes</span>
+      <span class="s-count" id="cnt-esportes">–</span>
     </div>
-    <div class="section-full-grid" id="items-geral">
+    <div class="section-full-grid" id="items-esportes">
       <div class="section-loading" style="grid-column:1/-1"><div class="spin"></div>Buscando notícias…</div>
     </div>
   </div>
@@ -550,36 +556,62 @@
   <button class="mobile-nav-btn active" onclick="mobileTab('all',this)">
     <span class="nav-icon">🗂️</span>Todas
   </button>
+  <button class="mobile-nav-btn" onclick="mobileTab('geral',this)">
+    <span class="nav-icon">📰</span>Portais
+  </button>
   <button class="mobile-nav-btn" onclick="mobileTab('politica',this)">
     <span class="nav-icon">🏛️</span>Política
-  </button>
-  <button class="mobile-nav-btn" onclick="mobileTab('economia',this)">
-    <span class="nav-icon">💹</span>Economia
   </button>
   <button class="mobile-nav-btn" onclick="mobileTab('tecnologia',this)">
     <span class="nav-icon">💻</span>Tech
   </button>
-  <button class="mobile-nav-btn" onclick="mobileTab('mundo',this)">
-    <span class="nav-icon">🌍</span>Mundo
+  <button class="mobile-nav-btn" onclick="mobileTab('esportes',this)">
+    <span class="nav-icon">⚽</span>Esportes
   </button>
 </nav>
 
 <div class="footer">
   <div class="footer-logo">News<span>Live</span> BR</div>
-  Fontes:
-  <a href="https://news.google.com/home?hl=pt-BR" target="_blank">Google News</a> ·
-  <a href="https://g1.globo.com" target="_blank">G1 – Globo</a> ·
-  <a href="https://noticias.uol.com.br" target="_blank">UOL</a> ·
-  <a href="https://agenciabrasil.ebc.com.br" target="_blank">Agência Brasil</a> ·
-  <a href="https://www.cnnbrasil.com.br" target="_blank">CNN Brasil</a> ·
-  <a href="https://www.infomoney.com.br" target="_blank">InfoMoney</a> ·
-  <a href="https://feeds.bbci.co.uk/portuguese" target="_blank">BBC Brasil</a> ·
-  <a href="https://tecnoblog.net" target="_blank">Tecnoblog</a>
-  <br>Conteúdo de responsabilidade dos respectivos veículos. Atualização automática a cada 60 segundos.
+  <div style="margin-bottom:6px;color:var(--text2)">
+    <strong style="color:var(--text3);font-size:9px;letter-spacing:1px;text-transform:uppercase">Portais</strong><br>
+    <a href="https://g1.globo.com" target="_blank">G1</a> ·
+    <a href="https://noticias.uol.com.br" target="_blank">UOL</a> ·
+    <a href="https://www.bbc.com/portuguese" target="_blank">BBC Brasil</a> ·
+    <a href="https://www.cnnbrasil.com.br" target="_blank">CNN Brasil</a> ·
+    <a href="https://brasil.elpais.com" target="_blank">El País</a>
+  </div>
+  <div style="margin-bottom:6px;color:var(--text2)">
+    <strong style="color:var(--text3);font-size:9px;letter-spacing:1px;text-transform:uppercase">Política &amp; Economia</strong><br>
+    <a href="https://www.poder360.com.br" target="_blank">Poder360</a> ·
+    <a href="https://valor.globo.com" target="_blank">Valor Econômico</a> ·
+    <a href="https://www.infomoney.com.br" target="_blank">InfoMoney</a> ·
+    <a href="https://www.nexojornal.com.br" target="_blank">Nexo Jornal</a> ·
+    <a href="https://www.bloomberg.com" target="_blank">Bloomberg</a> ·
+    <a href="https://www.economist.com" target="_blank">The Economist</a> ·
+    <a href="https://www.ft.com" target="_blank">Financial Times</a>
+  </div>
+  <div style="margin-bottom:6px;color:var(--text2)">
+    <strong style="color:var(--text3);font-size:9px;letter-spacing:1px;text-transform:uppercase">Tecnologia &amp; IA</strong><br>
+    <a href="https://tecnoblog.net" target="_blank">Tecnoblog</a> ·
+    <a href="https://www.techtudo.com.br" target="_blank">TechTudo</a> ·
+    <a href="https://canaltech.com.br" target="_blank">Canaltech</a> ·
+    <a href="https://www.technologyreview.com" target="_blank">MIT Tech Review</a> ·
+    <a href="https://www.theverge.com" target="_blank">The Verge</a> ·
+    <a href="https://techcrunch.com" target="_blank">TechCrunch</a> ·
+    <a href="https://www.wired.com" target="_blank">Wired</a>
+  </div>
+  <div style="margin-bottom:8px;color:var(--text2)">
+    <strong style="color:var(--text3);font-size:9px;letter-spacing:1px;text-transform:uppercase">Esportes</strong><br>
+    <a href="https://ge.globo.com" target="_blank">GE – Globo Esporte</a> ·
+    <a href="https://www.espn.com.br" target="_blank">ESPN Brasil</a> ·
+    <a href="https://placar.abril.com.br" target="_blank">Placar</a> ·
+    <a href="https://www.lance.com.br" target="_blank">Lance!</a>
+  </div>
+  Conteúdo de responsabilidade dos respectivos veículos. Atualização automática a cada 5 minutos.
 </div>
 
 <script>
-const REFRESH_SEC = 60;
+const REFRESH_SEC = 300; // 5 minutos
 
 // Proxy makers — Promise.race picks whichever responds first
 const PROXY_MAKERS = [
@@ -618,37 +650,104 @@ async function proxyFetch(feedUrl, timeoutMs = 8000) {
 }
 
 const FEEDS = [
-  // ── Google News Brasil (agrega G1, UOL, Globo, CNN BR, Folha, etc.) ──
-  { id:'gnews-brasil', label:'Google News – Brasil', cat:'geral', color:'#4285f4',
+  // ════ GRANDES PORTAIS ════
+  { id:'gnews-geral',   label:'Google News',   cat:'geral', color:'#4285f4',
     urls:['https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
-  { id:'gnews-politica', label:'Google News – Política', cat:'politica', color:'#1d4ed8',
-    urls:['https://news.google.com/rss/headlines/section/topic/POLITICS?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
-  { id:'gnews-economia', label:'Google News – Economia', cat:'economia', color:'#059669',
-    urls:['https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
-  { id:'gnews-tech', label:'Google News – Tecnologia', cat:'tecnologia', color:'#7c3aed',
-    urls:['https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
-  { id:'gnews-mundo', label:'Google News – Mundo', cat:'mundo', color:'#d97706',
-    urls:['https://news.google.com/rss/headlines/section/topic/WORLD?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
-  // ── Fontes individuais como complemento ──
-  { id:'agencia-brasil', label:'Agência Brasil', cat:'politica', color:'#1d4ed8',
-    urls:['https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml','https://agenciabrasil.ebc.com.br/rss/politica/feed.xml'] },
-  { id:'infomoney', label:'InfoMoney', cat:'economia', color:'#059669',
-    urls:['https://www.infomoney.com.br/feed/','https://www.infomoney.com.br/economia/feed/'] },
-  { id:'tecnoblog', label:'Tecnoblog', cat:'tecnologia', color:'#7c3aed',
-    urls:['https://tecnoblog.net/feed/'] },
-  { id:'bbc-brasil', label:'BBC Brasil', cat:'mundo', color:'#d97706',
+  { id:'g1',            label:'G1 – Globo',    cat:'geral', color:'#3b82f6',
+    urls:['https://g1.globo.com/rss/g1/','https://g1.globo.com/rss/g1/brasil/'] },
+  { id:'uol',           label:'UOL',           cat:'geral', color:'#f59e0b',
+    urls:['https://rss.uol.com.br/feed/noticias.xml','https://noticias.uol.com.br/rss.xml'] },
+  { id:'bbc-brasil',    label:'BBC Brasil',    cat:'geral', color:'#f97316',
     urls:['https://feeds.bbci.co.uk/portuguese/rss.xml','https://feeds.bbci.co.uk/portuguese/brasil/rss.xml'] },
-  { id:'g1', label:'G1 – Globo', cat:'politica', color:'#0369a1',
-    urls:['https://g1.globo.com/rss/g1/politica/','https://g1.globo.com/rss/g1/brasil/','https://g1.globo.com/rss/g1/'] },
-  { id:'uol', label:'UOL Notícias', cat:'geral', color:'#f59e0b',
-    urls:['https://rss.uol.com.br/feed/noticias.xml','https://noticias.uol.com.br/rss.xml'] }
+  { id:'cnn-brasil',    label:'CNN Brasil',    cat:'geral', color:'#ef4444',
+    urls:['https://www.cnnbrasil.com.br/feed/','https://www.cnnbrasil.com.br/nacional/feed/'] },
+  { id:'elpais',        label:'El País',       cat:'geral', color:'#6366f1',
+    urls:['https://brasil.elpais.com/rss/brasil/portada.xml','https://feeds.elpais.com/mrss-s/pages/ep/site/brasil.elpais.com/portada'] },
+
+  // ════ POLÍTICA ════
+  { id:'gnews-politica',label:'Google News',   cat:'politica', color:'#3b82f6',
+    urls:['https://news.google.com/rss/headlines/section/topic/POLITICS?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'agencia-brasil',label:'Agência Brasil',cat:'politica', color:'#2563eb',
+    urls:['https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml','https://agenciabrasil.ebc.com.br/rss/politica/feed.xml'] },
+  { id:'poder360',      label:'Poder360',      cat:'politica', color:'#7c3aed',
+    urls:['https://www.poder360.com.br/feed/','https://news.google.com/rss/search?q=site:poder360.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'nexo',          label:'Nexo Jornal',   cat:'politica', color:'#0891b2',
+    urls:['https://www.nexojornal.com.br/feeds/posts/default','https://news.google.com/rss/search?q=site:nexojornal.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+
+  // ════ ECONOMIA ════
+  { id:'gnews-economia',label:'Google News',   cat:'economia', color:'#10b981',
+    urls:['https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'infomoney',     label:'InfoMoney',     cat:'economia', color:'#059669',
+    urls:['https://www.infomoney.com.br/feed/','https://www.infomoney.com.br/economia/feed/'] },
+  { id:'valor',         label:'Valor Econômico',cat:'economia',color:'#1d4ed8',
+    urls:['https://news.google.com/rss/search?q=site:valor.globo.com&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'bloomberg-br',  label:'Bloomberg',     cat:'economia', color:'#64748b',
+    urls:['https://news.google.com/rss/search?q=bloomberg+mercado+financeiro+brasil&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'economist',     label:'The Economist', cat:'economia', color:'#dc2626',
+    urls:['https://www.economist.com/feeds/print-edition.xml','https://news.google.com/rss/search?q=the+economist+economia+geopolitica&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'ft',            label:'Financial Times',cat:'economia',color:'#f97316',
+    urls:['https://news.google.com/rss/search?q=financial+times+economia+mercados+financeiros&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+
+  // ════ TECNOLOGIA & IA ════
+  { id:'gnews-tech',    label:'Google News',   cat:'tecnologia', color:'#8b5cf6',
+    urls:['https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'tecnoblog',     label:'Tecnoblog',     cat:'tecnologia', color:'#7c3aed',
+    urls:['https://tecnoblog.net/feed/'] },
+  { id:'techtudo',      label:'TechTudo',      cat:'tecnologia', color:'#0369a1',
+    urls:['https://www.techtudo.com.br/rss/all.xml','https://news.google.com/rss/search?q=site:techtudo.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'canaltech',     label:'Canaltech',     cat:'tecnologia', color:'#2563eb',
+    urls:['https://canaltech.com.br/rss/','https://news.google.com/rss/search?q=site:canaltech.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'theverge',      label:'The Verge',     cat:'tecnologia', color:'#ef4444',
+    urls:['https://www.theverge.com/rss/index.xml'] },
+  { id:'techcrunch',    label:'TechCrunch',    cat:'tecnologia', color:'#10b981',
+    urls:['https://techcrunch.com/feed/'] },
+  { id:'wired',         label:'Wired',         cat:'tecnologia', color:'#a3a3a3',
+    urls:['https://www.wired.com/feed/rss'] },
+  { id:'mit-tr',        label:'MIT Tech Review',cat:'tecnologia',color:'#dc2626',
+    urls:['https://www.technologyreview.com/topnews.rss','https://www.technologyreview.com/feed/','https://news.google.com/rss/search?q=site:technologyreview.com+AI+inteligencia+artificial&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+
+  // ════ ESPORTES ════
+  { id:'gnews-esportes',label:'Google News',   cat:'esportes', color:'#22c55e',
+    urls:['https://news.google.com/rss/headlines/section/topic/SPORTS?hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'ge-globo',      label:'GE – Globo Esporte',cat:'esportes',color:'#0369a1',
+    urls:['https://ge.globo.com/rss/ge/index.xml','https://news.google.com/rss/search?q=site:ge.globo.com&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'espn-br',       label:'ESPN Brasil',   cat:'esportes', color:'#dc2626',
+    urls:['https://www.espn.com.br/espn/rss/news','https://news.google.com/rss/search?q=espn+brasil+futebol+esportes&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'lance',         label:'Lance!',        cat:'esportes', color:'#16a34a',
+    urls:['https://www.lance.com.br/rss.xml','https://news.google.com/rss/search?q=site:lance.com.br&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
+  { id:'placar',        label:'Placar',        cat:'esportes', color:'#d97706',
+    urls:['https://placar.abril.com.br/feed/','https://news.google.com/rss/search?q=site:placar.abril.com.br+futebol&hl=pt-BR&gl=BR&ceid=BR:pt-419'] },
 ];
 
 function hash(str){let h=5381;for(let i=0;i<(str||'').length;i++)h=((h<<5)+h)^str.charCodeAt(i);return Math.abs(h>>>0);}
-function getImg(item,seed){
-  if(item.thumbnail&&/^https?:\/\//.test(item.thumbnail))return item.thumbnail;
-  return `https://picsum.photos/seed/${hash(seed||item.title||'news')%1000}/600/340`;
+
+// ── Image proxy via wsrv.nl (bypasses hotlink/CDN blocking, no API key needed) ──
+function proxyImg(url, w=800, h=450){
+  if(!url||!/^https?:\/\//.test(url)) return '';
+  return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${w}&h=${h}&fit=cover&output=webp&maxage=6h`;
 }
+
+// Fallback image por categoria (seed fixo = imagem consistente)
+const CAT_SEEDS={geral:101,politica:202,economia:303,tecnologia:404,esportes:505};
+function fallbackImg(cat,seed,w=800,h=450){
+  const s=cat&&CAT_SEEDS[cat]?CAT_SEEDS[cat]:(hash(seed||'news')%900)+50;
+  return `https://picsum.photos/seed/${s}/${w}/${h}`;
+}
+
+// Retorna URL da imagem: proxy se tiver thumbnail, senão fallback por categoria
+function getImg(item,cat){
+  return proxyImg(item.thumbnail) || fallbackImg(cat, item.title);
+}
+
+// Handler de erro de imagem — evita loop infinito e mostra placeholder escuro
+function imgErr(el,cat){
+  el.onerror=null;
+  // Tenta picsum como último recurso
+  const s=CAT_SEEDS[cat]||(Math.abs(el.src.length*17)%900+50);
+  const fb=`https://picsum.photos/seed/${s}/800/450`;
+  if(el.src!==fb){ el.src=fb; } else { el.style.opacity='0'; }
+}
+
 function strip(html){return(html||'').replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&#\d+;/g,' ').trim();}
 function trunc(str,n){const s=strip(str);return s.length>n?s.slice(0,n).trimEnd()+'…':s;}
 function fmtDate(str){if(!str)return'';try{return new Date(str).toLocaleString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}catch(_){return'';}}
@@ -662,13 +761,49 @@ function parseRSS(xmlText){
     return nodes.map(node=>{
       const t=(...tags)=>{for(const tag of tags){const el=node.getElementsByTagName(tag)[0];if(el)return(el.textContent||'').trim();}return'';};
       const a=(tag,attr)=>{const el=node.getElementsByTagName(tag)[0];return el?(el.getAttribute(attr)||''):''};
+
+      // 1. media:thumbnail (padrão MRSS)
       let thumbnail=a('media:thumbnail','url')||a('thumbnail','url')||'';
+
+      // 2. media:content (muito comum: CNN Brasil, InfoMoney, G1, etc.)
+      if(!thumbnail){
+        const mcs=node.getElementsByTagName('media:content');
+        for(let i=0;i<mcs.length;i++){
+          const mc=mcs[i], tp=mc.getAttribute('medium')||mc.getAttribute('type')||'';
+          if(!tp||/image/i.test(tp)){thumbnail=mc.getAttribute('url')||'';if(thumbnail)break;}
+        }
+      }
+
+      // 3. enclosure com tipo imagem
       if(!thumbnail){const enc=node.getElementsByTagName('enclosure')[0];if(enc&&/image/i.test(enc.getAttribute('type')||''))thumbnail=enc.getAttribute('url')||'';}
-      if(!thumbnail){const raw=t('content:encoded','description','content','summary');const m=raw.match(/src=["']([^"']+\.(jpe?g|png|webp)[^"']*?)["']/i);if(m&&/^https?/.test(m[1]))thumbnail=m[1];}
+
+      // 4. <img src=...> dentro de content:encoded ou description
+      if(!thumbnail){
+        const raw=t('content:encoded','description','content','summary');
+        // Tenta múltiplos formatos de src
+        const m=raw.match(/src=["']([^"']+\.(jpe?g|png|webp|gif)[^"']{0,80}?)["']/i)
+              ||raw.match(/src=["']([^"']{20,300}?)["']/i);
+        if(m&&/^https?/.test(m[1])&&!/data:/.test(m[1]))thumbnail=m[1];
+      }
+
+      // 5. og:image dentro da descrição (algumas fontes incluem isso)
+      if(!thumbnail){
+        const raw=t('description','content','summary');
+        const m=raw.match(/og:image.*?content=["']([^"']+)["']/i);
+        if(m&&/^https?/.test(m[1]))thumbnail=m[1];
+      }
+
       const link=t('link')||a('link','href')||'';
       const sourceEl=node.getElementsByTagName('source')[0];
-      const sourceLabel=sourceEl?(sourceEl.textContent||sourceEl.getAttribute('url')||'').trim():'';
-      return{title:strip(t('title')),link:/^https?/.test(link)?link:'',description:strip(t('description','summary')).slice(0,300),pubDate:t('pubDate','published','updated','dc:date'),thumbnail:/^https?/.test(thumbnail)?thumbnail:'',sourceLabel};
+      const sourceLabel=sourceEl?(sourceEl.textContent||'').trim():'';
+      return{
+        title:strip(t('title')),
+        link:/^https?/.test(link)?link:'',
+        description:strip(t('description','summary')).slice(0,300),
+        pubDate:t('pubDate','published','updated','dc:date'),
+        thumbnail:/^https?/.test(thumbnail)?thumbnail:'',  // URL original (proxied em getImg)
+        sourceLabel
+      };
     }).filter(i=>i.title.length>4);
   }catch(e){return null;}
 }
@@ -703,9 +838,9 @@ function updateTicker(){
 function renderHero(items,feed){
   if(!items||!items.length)return;
   const hero=items[0],sides=items.slice(1,4);
-  const heroImg=getImg(hero,hero.title);
+  const heroImg=getImg(hero, feed.cat);
   document.getElementById('heroMain').innerHTML=`
-    <img src="${heroImg}" alt="" loading="lazy" onerror="this.src='https://picsum.photos/seed/${hash(hero.title||'')%999}/800/420'">
+    <img src="${heroImg}" alt="" loading="lazy" onerror="imgErr(this,'${feed.cat}')">
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-tag" style="background:${feed.color}">${feed.label}</div>
@@ -715,12 +850,13 @@ function renderHero(items,feed){
     </div>`;
   document.getElementById('heroSidebar').innerHTML=sides.map((item,i)=>{
     const cats=['politica','economia','tecnologia'];
-    const cf=FEEDS.find(f=>f.cat===cats[i])||feed;
-    const img=getImg(item,item.title);
+    const scat=cats[i]||feed.cat;
+    const cf=FEEDS.find(f=>f.cat===scat)||feed;
+    const img=getImg(item, scat);
     return`<a class="hero-side-item" href="${item.link||'#'}" target="_blank" rel="noopener">
-      <div class="hero-side-thumb"><img src="${img}" alt="" loading="lazy" onerror="this.src='https://picsum.photos/seed/${hash(item.title||i+'')%999}/200/140'"></div>
+      <div class="hero-side-thumb"><img src="${img}" alt="" loading="lazy" onerror="imgErr(this,'${scat}')"></div>
       <div class="hero-side-body">
-        <div class="hero-side-tag" style="color:${cf.color}">${cf.label}</div>
+        <div class="hero-side-tag" style="color:${cf.color}">${item.sourceLabel||cf.label}</div>
         <div class="hero-side-title">${trunc(item.title,100)}</div>
         <div class="hero-side-meta">${fmtDate(item.pubDate)}</div>
       </div></a>`;
@@ -729,31 +865,32 @@ function renderHero(items,feed){
 
 function renderSection(cat,items,feed){
   if(!items||!items.length){
-    document.getElementById(`items-${cat}`).innerHTML=`<div class="section-loading" style="color:#e11d28">⚠️ Feed indisponível. Nova tentativa em ${REFRESH_SEC}s.</div>`;
+    document.getElementById(`items-${cat}`).innerHTML=`<div class="section-loading" style="color:#ef4444">⚠️ Feed indisponível. Nova tentativa em ${REFRESH_SEC}s.</div>`;
     return;
   }
   document.getElementById(`cnt-${cat}`).textContent=items.length;
   allItems[cat]=items;
-  if(cat==='geral'){
-    document.getElementById('items-geral').innerHTML=items.slice(0,4).map(item=>{
-      const img=getImg(item,item.title);
+  // Categorias que usam layout de grade (4 cards lado a lado)
+  if(['geral','tecnologia','esportes'].includes(cat)){
+    document.getElementById(`items-${cat}`).innerHTML=items.slice(0,4).map(item=>{
+      const img=getImg(item,cat);
       return`<a class="section-full-card" href="${item.link||'#'}" target="_blank" rel="noopener">
-        <div class="section-full-card-img"><img src="${img}" alt="" loading="lazy" onerror="this.src='https://picsum.photos/seed/${hash(item.title||'geral')%1000}/400/200'"></div>
+        <div class="section-full-card-img"><img src="${img}" alt="" loading="lazy" onerror="imgErr(this,'${cat}')"></div>
         <div class="section-full-card-body">
-          <div class="section-full-card-tag" style="color:${feed.color}">${feed.label}</div>
+          <div class="section-full-card-tag" style="color:${feed.color}">${item.sourceLabel||feed.label}</div>
           <div class="section-full-card-title">${trunc(item.title,100)}</div>
           <div class="section-full-card-meta">${fmtDate(item.pubDate)}</div>
         </div></a>`;
     }).join('');return;
   }
   const[feat,...rest]=items;
-  const featImg=getImg(feat,feat.title);
+  const featImg=getImg(feat, cat);
   document.getElementById(`items-${cat}`).innerHTML=`
     <div class="item-featured">
       <a href="${feat.link||'#'}" target="_blank" rel="noopener">
         <div class="item-featured-img">
-          <img src="${featImg}" alt="" loading="lazy" onerror="this.src='https://picsum.photos/seed/${hash(feat.title||cat)%1000}/600/300'">
-          <div class="img-tag" style="background:${feed.color}">${feed.label}</div>
+          <img src="${featImg}" alt="" loading="lazy" onerror="imgErr(this,'${cat}')">
+          <div class="img-tag" style="background:${feed.color}">${feat.sourceLabel||feed.label}</div>
         </div>
       </a>
       <div class="item-featured-body">
@@ -762,9 +899,9 @@ function renderSection(cat,items,feed){
         <div class="item-featured-meta">📌 ${feat.sourceLabel||feed.label} · ${fmtDate(feat.pubDate)}</div>
       </div>
     </div>`+rest.slice(0,4).map(item=>{
-      const img=getImg(item,item.title);
+      const img=getImg(item, cat);
       return`<a class="item-list" href="${item.link||'#'}" target="_blank" rel="noopener">
-        <div class="item-list-thumb"><img src="${img}" alt="" loading="lazy" onerror="this.src='https://picsum.photos/seed/${hash(item.title||'')%1000}/150/100'"></div>
+        <div class="item-list-thumb"><img src="${img}" alt="" loading="lazy" onerror="imgErr(this,'${cat}')"></div>
         <div class="item-list-body">
           <div class="item-list-title">${trunc(item.title,100)}</div>
           <div class="item-list-meta">📌 ${item.sourceLabel||feed.label} · ${fmtDate(item.pubDate)}</div>
@@ -776,28 +913,54 @@ function filterCat(cat,el){document.querySelectorAll('.cat-btn').forEach(b=>b.cl
 function mobileTab(cat,el){document.querySelectorAll('.mobile-nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');applyFilter(cat);window.scrollTo({top:0,behavior:'smooth'});}
 function applyFilter(cat){
   document.querySelectorAll('[data-cat]').forEach(s=>s.style.display=(cat==='all'||s.dataset.cat===cat)?'':'none');
+  // sections-grid (política+economia) só aparece se uma delas estiver visível
+  const sg=document.querySelector('.sections-grid');
+  if(sg)sg.style.display=(cat==='all'||cat==='politica'||cat==='economia')?'':'none';
   document.getElementById('heroBlock').style.display=(cat==='all')?'':'none';
 }
 
 async function fetchAll(){
   if(isLoading)return;isLoading=true;
   document.getElementById('lastUpdate').textContent='Atualizando…';
-  ['politica','economia','tecnologia','mundo','geral'].forEach(cat=>{
+  const ALL_CATS=['geral','politica','economia','tecnologia','esportes'];
+  ALL_CATS.forEach(cat=>{
     const el=document.getElementById(`items-${cat}`);
-    if(el)el.innerHTML=`<div class="section-loading"><div class="spin"></div>Buscando notícias…</div>`;
+    if(el)el.innerHTML=`<div class="section-loading"${['geral','tecnologia','esportes'].includes(cat)?' style="grid-column:1/-1"':''}><div class="spin"></div>Buscando notícias…</div>`;
     const cnt=document.getElementById(`cnt-${cat}`);if(cnt)cnt.textContent='–';
   });
   document.getElementById('heroMain').innerHTML=`<div style="height:360px" class="ph-pulse"></div>`;
   document.getElementById('heroSidebar').innerHTML=[1,2,3].map(()=>`<div style="flex:1;min-height:80px" class="ph-pulse"></div>`).join('');
   allItems={};
-  const results=await Promise.all(FEEDS.map(async feed=>{const{items,errors}=await fetchRSS(feed.urls);return{feed,items,errors};}));
-  const geralItems=[];let heroSet=false;
+
+  // Busca todos os feeds em paralelo
+  const results=await Promise.all(FEEDS.map(async feed=>{const{items}=await fetchRSS(feed.urls);return{feed,items};}));
+
+  // Agrupa itens por categoria (evita duplicatas por título)
+  const catMap={geral:[],politica:[],economia:[],tecnologia:[],esportes:[]};
+  const catFeed={};
   results.forEach(({feed,items})=>{
-    if(!items){renderSection(feed.cat,null,feed);return;}
-    if(feed.cat==='geral'){geralItems.push(...items);if(!heroSet){renderHero(items,feed);heroSet=true;}}
-    else{renderSection(feed.cat,items,feed);if(!heroSet){renderHero(items,feed);heroSet=true;}}
+    if(!items||!items.length)return;
+    if(!catFeed[feed.cat])catFeed[feed.cat]=feed;
+    const seen=new Set((catMap[feed.cat]||[]).map(i=>i.title.slice(0,40)));
+    (items).forEach(item=>{
+      const key=item.title.slice(0,40);
+      if(!seen.has(key)){seen.add(key);(catMap[feed.cat]=catMap[feed.cat]||[]).push(item);}
+    });
   });
-  if(geralItems.length){const gf=FEEDS.find(f=>f.id==='cnn-brasil')||FEEDS[4];renderSection('geral',geralItems,gf);}
+
+  // Renderiza cada categoria
+  let heroSet=false;
+  ALL_CATS.forEach(cat=>{
+    const items=catMap[cat];
+    const feed=catFeed[cat]||FEEDS.find(f=>f.cat===cat)||FEEDS[0];
+    if(items&&items.length){
+      renderSection(cat,items,feed);
+      if(!heroSet){renderHero(items,feed);heroSet=true;}
+    } else {
+      renderSection(cat,null,feed);
+    }
+  });
+
   updateTicker();
   document.getElementById('lastUpdate').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   isLoading=false;
